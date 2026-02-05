@@ -1,0 +1,5 @@
+<isdecorate template="sfnext/container">
+    <link rel="stylesheet" href="${URLUtils.absStatic('js/sfnext/assets/main.css')}"/>
+    <div id="sfnext-react-container"></div>
+    <script type="module" src="${URLUtils.absStatic('js/sfnext/assets/main.js')}"></script>
+</isdecorate>

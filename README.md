@@ -2,12 +2,6 @@
 
 A Business Manager cartridge that allows you to override Page Designer headless URLs to point to your local development server. This enables local development with Page Designer by intercepting the `experience_editor_configuration` API calls and prepending your local hostname to the headless URLs.
 
-## How It Works
-
-The cartridge installs a Service Worker in Business Manager that intercepts calls to the `experience_editor_configuration` endpoint. When enabled, it modifies the `headless_url` values (preview_url, edit_url, info_url) by prepending your configured local hostname.
-
-For example, if your local dev server is running at `http://localhost:3000`, the service worker will transform:
-- `/page/{page_id}` → `http://localhost:3000/page/{page_id}`
 
 ## Installation
 
@@ -32,7 +26,7 @@ Add `bm_sfnext_local_dev` to your Business Manager cartridge path:
 
 ### 4. Configure and enable
 
-1. Navigate to **Business Manager > SF Next Local Dev > Home**
+1. Navigate to **Administration > SF Next Local Dev > Home**
 2. Click **Install Service Worker**
 3. Enter your local dev hostname (e.g., `http://localhost:3000`)
 4. Check **Enable Headless URL Override**

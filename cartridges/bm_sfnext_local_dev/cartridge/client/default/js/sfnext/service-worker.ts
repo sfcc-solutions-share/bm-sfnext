@@ -2,27 +2,35 @@ import { get } from "idb-keyval";
 
 declare const self: ServiceWorkerGlobalScope;
 
+function rewriteUrl(url: string, hostname: string): string {
+    if (/^https?:\/\//.test(url)) {
+        return url.replace(/^https?:\/\/[^/?#{}]+/, hostname);
+    }
+    return hostname + url;
+}
+
 async function handleExperienceEditorConfig(
     request: Request,
 ): Promise<Response> {
     const enabled = await get("headlessUrlOverrideEnabled");
     const hostname = await get("headlessUrlHostname");
 
-    // Only intercept if feature is enabled and hostname is configured
     if (!enabled || !hostname) {
+        console.log("[SF Next Local Dev] URL override disabled or no hostname configured, passing through");
         return fetch(request);
     }
+
+    console.log("[SF Next Local Dev] Intercepting experience_editor_configuration request");
 
     const response = await fetch(request);
     const data = await response.json();
 
     if (data.headless_url) {
-        // Simply prepend the configured hostname to existing values
-        // This preserves placeholders like {page_route}, query params, etc.
-        data.headless_url.preview_url =
-            hostname + data.headless_url.preview_url;
-        data.headless_url.edit_url = hostname + data.headless_url.edit_url;
-        data.headless_url.info_url = hostname + data.headless_url.info_url;
+        console.log("[SF Next Local Dev] Original URLs:", JSON.stringify(data.headless_url, null, 2));
+        data.headless_url.preview_url = rewriteUrl(data.headless_url.preview_url, hostname);
+        data.headless_url.edit_url = rewriteUrl(data.headless_url.edit_url, hostname);
+        data.headless_url.info_url = rewriteUrl(data.headless_url.info_url, hostname);
+        console.log("[SF Next Local Dev] Rewritten URLs:", JSON.stringify(data.headless_url, null, 2));
     }
 
     return new Response(JSON.stringify(data), {

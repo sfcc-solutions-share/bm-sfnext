@@ -94,23 +94,17 @@ function HeadlessUrlConfig({ enabled, hostname, onToggle, onHostnameChange }) {
 
                 <div className="slds-form-element">
                     <div className="slds-form-element__control">
-                        <div className="slds-checkbox">
+                        <label htmlFor="enabled" style={{ display: "flex", alignItems: "center", gap: "8px", cursor: "pointer" }}>
                             <input
                                 type="checkbox"
                                 id="enabled"
                                 checked={enabled}
                                 onChange={(e) => onToggle(e.target.checked)}
                             />
-                            <label
-                                className="slds-checkbox__label"
-                                htmlFor="enabled"
-                            >
-                                <span className="slds-checkbox_faux"></span>
-                                <span className="slds-form-element__label">
-                                    Enable Headless URL Override
-                                </span>
-                            </label>
-                        </div>
+                            <span className="slds-form-element__label" style={{ margin: 0 }}>
+                                Enable Headless URL Override
+                            </span>
+                        </label>
                     </div>
                 </div>
             </div>
